@@ -11,7 +11,7 @@ sustainability_bp = Blueprint("sustainability", __name__)
 def sustainability():
     result = (
         supabase.table("clothing_items")
-        .select("id,name,last_worn_at,wear_count")
+        .select("id,name,category,color,last_worn_at,wear_count")
         .eq("user_id", g.user_id)
         .execute()
     )

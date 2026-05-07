@@ -11,8 +11,6 @@ recommend_bp = Blueprint("recommend", __name__)
 def recommend():
     data = request.get_json()
     occasion = data.get("occasion", "casual")
-    if occasion not in ("casual", "formal", "sport", "date"):
-        return jsonify({"error": "Invalid occasion. Use: casual, formal, sport, date"}), 400
 
     items_result = (
         supabase.table("clothing_items")
