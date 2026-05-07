@@ -1,0 +1,21 @@
+# Python
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/.env
+*.pyc
+
+# Node
+mobile/node_modules/
+mobile/.expo/
+
+# Env files
+.env
+.env.local
+
+# Superpowers
+.superpowers/
+
+# OS
+.DS_Store
+Thumbs.db
