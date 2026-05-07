@@ -31,10 +31,18 @@ def test_recommend_returns_outfit(client, auth_headers, mocker):
     assert "shoes" in body
 
 
-def test_recommend_rejects_invalid_occasion(client, auth_headers):
+def test_recommend_accepts_custom_occasion(client, auth_headers, mocker):
+    fake_items = [{"id": "1", "name": "Blue Shirt", "category": "top", "color": "blue", "occasion": "casual"}]
+    mock_sb = mocker.MagicMock()
+    mock_sb.table.return_value.select.return_value.eq.return_value.execute.return_value.data = fake_items
+    mocker.patch("routes.recommend.supabase", mock_sb)
+    mocker.patch(
+        "routes.recommend.clip_service.recommend_outfit",
+        return_value={"top": fake_items[0]},
+    )
     response = client.post(
         "/recommend",
         headers={**auth_headers, "Content-Type": "application/json"},
-        data=json.dumps({"occasion": "birthday"}),
+        data=json.dumps({"occasion": "birthday party"}),
     )
-    assert response.status_code == 400
+    assert response.status_code == 200
